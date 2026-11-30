@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ④ 页面标题：格式「品牌 + 产品 + 地区」 -->
+<title>WAN WAN — Custom Components Manufacturer in China</title>
+<meta name="description" content="OEM & ODM manufacturer with 15 years of experience. Custom sizes, small MOQ, samples in 7 days.">
+
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --brand: #e11d48;
+    --bg: #ffffff;
+    --soft: #f8fafc;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .banner { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  .nav {
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; background: rgba(255,255,255,.92);
+    backdrop-filter: blur(8px); z-index: 10;
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 700; letter-spacing: .02em; font-size: 16px; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 26px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+  .nav-links a:hover { color: var(--brand); }
+
+  .hero { padding: 88px 0 76px; }
+  .eyebrow {
+    display: inline-block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--brand); background: #eff6ff; padding: 5px 12px; border-radius: 99px; margin-bottom: 20px;
+  }
+  .hero h1 { font-size: 46px; line-height: 1.18; letter-spacing: -.02em; margin: 0 0 18px; max-width: 720px; }
+  .hero p { font-size: 17px; color: var(--muted); max-width: 560px; margin: 0 0 30px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 12px 22px; border-radius: 9px; font-size: 15px;
+    text-decoration: none; font-weight: 600; border: 1px solid transparent;
+  }
+  .btn-primary { background:var(--brand); color: #fff; }
+  .btn-primary:hover { background: #be123c; }
+  .btn-ghost { border-color: var(--line); color: var(--ink); }
+  .btn-ghost:hover { border-color: #cbd5e1; background: var(--soft); }
+
+  .points { background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 56px 0; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .point h3 { font-size: 16px; margin: 0 0 6px; }
+  .point p { font-size: 14px; color: var(--muted); margin: 0; }
+  .num { font-size: 12px; font-weight: 700; color: var(--brand); letter-spacing: .1em; }
+
+  footer { padding: 34px 0; font-size: 13px; color: var(--muted); }
+  .foot-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 760px) {
+    .hero { padding: 56px 0 48px; }
+    .hero h1 { font-size: 32px; }
+    .hero p { font-size: 16px; }
+    .grid { grid-template-columns: 1fr; gap: 24px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===== 导航 ===== -->
+  <header class="nav">
+    <div class="banner nav-inner">
+      <!-- ① 品牌名：改这一行里的文字就行，别复制整行 -->
+      <a class="logo" href="#">WAN WAN</a>
+      <nav class="nav-links">
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== 首屏 ===== -->
+    <section class="hero">
+      <div class="banner">
+        <span class="eyebrow">OEM / ODM Manufacturer</span>
+
+        <!-- ② 主标语：一个页面只能有一个 h1 -->
+        <h1>We manufacture what your brand sells.</h1>
+
+        <!-- ③ 副标题：说清「做了多久 + 能做什么 + 服务谁」 -->
+        <p>
+          15 years of export experience. Custom sizes, small MOQ, samples in 7 days.
+          Serving importers and brands across Europe and North America.
+        </p>
+
+        <div class="actions">
+          <!-- ④ 主按钮：写具体的动作和时间承诺，不要写 Submit -->
+          <a class="btn btn-primary" href="#contact">Get a Quote in 24h</a>
+          <a class="btn btn-ghost" href="#products">Download Catalog</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 三个信任点 ===== -->
+    <section class="points" id="products">
+      <div class="banner grid">
+        <div class="point">
+          <div class="num">01</div>
+          <h3>Factory direct</h3>
+          <p>No trading company in between. You talk to the people who run the line.</p>
+        </div>
+        <div class="point">
+          <div class="num">02</div>
+          <h3>Small MOQ</h3>
+          <p>Start from 100 pcs to test the market before you commit to a container.</p>
+        </div>
+        <div class="point">
+          <div class="num">03</div>
+          <h3>Certified</h3>
+          <p>ISO 9001, CE and FDA documents available on request.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="banner foot-inner">
+      <span>© 2026 WAN WAN. All rights reserved.</span>
+      <span>sales@yourfactory.com · +86 000 0000 0000</span>
+    </div>
+  </footer>
+
+</body>
+</html>
