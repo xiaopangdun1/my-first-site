@@ -159,8 +159,11 @@
 
     <div class="container layout">
 
-      <!-- action 指向表单服务；接入 Formspree 时替换 YOUR_FORM_ID -->
-      <form class="quote-form" action="https://formspree.io/f/YOUR_FORM_ID" method="post">
+      <!-- action 指向 FormSubmit（免费表单服务，无需注册）；首次提交后需在邮箱点激活链接 -->
+      <form class="quote-form" action="https://formsubmit.co/327876702@qq.com" method="post">
+          <input type="hidden" name="_subject" value="New quote request from website">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://xiaopangdun1.github.io/my-first-site/contact.html">
 
         <div class="row-2">
           <!-- ① label 的 for 必须等于 input 的 id -->
