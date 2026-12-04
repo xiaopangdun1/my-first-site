@@ -1,142 +1,383 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- ④ 页面标题：格式「品牌 + 产品 + 地区」 -->
-<title>WAN WAN — Custom Components Manufacturer in China</title>
-<meta name="description" content="OEM & ODM manufacturer with a century of experience. Custom sizes, small MOQ, samples in 7 days.">
+<title>WAN WAN — Custom Metal Parts, Factory Direct Since 1926</title>
+<meta name="description" content="OEM and ODM metal components from our own factory in Ningbo. Send a drawing, get a quote in 8 hours.">
 
 <style>
-  * { box-sizing: border-box; }
+  /* ========== 设计 token ========== */
   :root {
-    --ink: #0f172a;
-    --muted: #64748b;
-    --line: #e2e8f0;
-    --brand: #e11d48;
     --bg: #ffffff;
-    --soft: #f8fafc;
+    --surface: #f8fafc;
+    --line: #e6e8ee;
+    --ink: #0b1220;
+    --muted: #5b6472;
+    --brand: #e11d48;
+    --brand-dark: #be123c;
+
+    --fs-xs: 12px;
+    --fs-sm: 14px;
+    --fs-base: 17px;
+    --fs-lg: 22px;
+    --fs-xl: 32px;
+    --fs-2xl: 48px;
+    --fs-3xl: 62px;
+
+    --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
+    --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+
+    --radius: 14px;
+    --wrap: 1080px;
   }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    line-height: 1.65;
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: var(--fs-base); line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
-  .banner { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--s5); }
+  img { max-width: 100%; display: block; }
 
-  .nav {
+  /* ========== 导航 ========== */
+  .site-header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(255,255,255,.88); backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
-    position: sticky; top: 0; background: rgba(255,255,255,.92);
-    backdrop-filter: blur(8px); z-index: 10;
   }
-  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .logo { font-weight: 700; letter-spacing: .02em; font-size: 16px; color: var(--ink); text-decoration: none; }
-  .nav-links { display: flex; gap: 26px; }
-  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
-  .nav-links a:hover { color: var(--brand); }
+  .header-inner { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: var(--s5); }
+  .logo { font-size: 15px; font-weight: 800; letter-spacing: .12em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .nav-list { display: flex; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+  .nav-list a { display: block; padding: var(--s2) var(--s3); font-size: var(--fs-sm); color: var(--muted); text-decoration: none; border-radius: 8px; transition: color .15s, background .15s; }
+  .nav-list a:hover { color: var(--ink); background: var(--surface); }
+  .nav-cta { display: inline-block; padding: 10px var(--s5); font-size: var(--fs-sm); font-weight: 600; color: #fff; background: var(--brand); border-radius: 9px; text-decoration: none; transition: background .15s; white-space: nowrap; }
+  .nav-cta:hover { background: var(--brand-dark); }
 
-  .hero { padding: 88px 0 76px; }
-  .eyebrow {
-    display: inline-block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
-    color: var(--brand); background: #eff6ff; padding: 5px 12px; border-radius: 99px; margin-bottom: 20px;
+  /* ========== 按钮 ========== */
+  .btn { display: inline-flex; align-items: center; gap: var(--s2); padding: 15px var(--s6); font-size: 15.5px; font-weight: 600; border-radius: 10px; text-decoration: none; transition: background .15s, transform .1s, border-color .15s; }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-primary:hover { background: var(--brand-dark); }
+  .btn-primary:active { transform: translateY(1px); }
+  .btn-secondary { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  .btn-secondary:hover { border-color: #c9ced9; background: var(--surface); }
+  .btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+  /* ========== 首屏 ========== */
+  .hero { position: relative; padding: var(--s9) 0 var(--s8); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: -20% -10% auto auto; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(225,29,72,.07), transparent 65%); pointer-events: none; }
+  .hero-inner { position: relative; max-width: 760px; }
+  .eyebrow { display: inline-block; margin: 0 0 var(--s5); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--brand); }
+  .hero h1 { margin: 0 0 var(--s5); font-size: clamp(38px, 6vw, var(--fs-3xl)); line-height: 1.06; letter-spacing: -.03em; font-weight: 800; }
+  .hero h1 em { font-style: normal; color: var(--brand); }
+  .hero-sub { margin: 0 0 var(--s7); max-width: 540px; font-size: var(--fs-lg); line-height: 1.55; color: var(--muted); }
+  .hero-actions { display: flex; gap: var(--s3); flex-wrap: wrap; }
+
+  .trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s5); margin-top: var(--s8); padding-top: var(--s6); border-top: 1px solid var(--line); max-width: 760px; }
+  .trust div { border-left: 2px solid var(--line); padding-left: var(--s4); }
+  .trust strong { display: block; font-size: var(--fs-xl); line-height: 1.1; letter-spacing: -.02em; font-weight: 800; }
+  .trust span { display: block; margin-top: var(--s1); font-size: var(--fs-sm); color: var(--muted); }
+
+  /* ========== 通用区块 ========== */
+  .section { padding: var(--s9) 0; }
+  .section.alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .section-head { max-width: 640px; margin-bottom: var(--s7); }
+  .section-head .kicker { display: block; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); margin-bottom: var(--s3); }
+  .section-head h2 { margin: 0 0 var(--s3); font-size: var(--fs-xl); letter-spacing: -.02em; line-height: 1.2; }
+  .section-head p { margin: 0; color: var(--muted); }
+
+  /* ========== 产品分类 ========== */
+  .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s4); }
+  .cat {
+    display: block; text-decoration: none; color: inherit;
+    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+    background: #fff; transition: border-color .15s, box-shadow .15s, transform .15s;
   }
-  .hero h1 { font-size: 46px; line-height: 1.18; letter-spacing: -.02em; margin: 0 0 18px; max-width: 720px; }
-  .hero p { font-size: 17px; color: var(--muted); max-width: 560px; margin: 0 0 30px; }
-  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn {
-    display: inline-block; padding: 12px 22px; border-radius: 9px; font-size: 15px;
-    text-decoration: none; font-weight: 600; border: 1px solid transparent;
+  .cat:hover { border-color: #d7dbe4; box-shadow: 0 12px 32px rgba(11,18,32,.08); transform: translateY(-2px); }
+  /* 图片占位：换成 <img src="img/xxx.jpg" alt="..."> 即可 */
+  .ph {
+    aspect-ratio: 4 / 3; display: grid; place-items: center; gap: 4px;
+    background: repeating-linear-gradient(45deg, #f1f4f9 0 10px, #e9edf4 10px 20px);
+    color: #94a3b8; font-size: 11.5px; text-align: center; line-height: 1.4;
+    border-bottom: 1px solid var(--line);
   }
-  .btn-primary { background:var(--brand); color: #fff; }
-  .btn-primary:hover { background: #be123c; }
-  .btn-ghost { border-color: var(--line); color: var(--ink); }
-  .btn-ghost:hover { border-color: #cbd5e1; background: var(--soft); }
+  .ph b { display: block; font-size: 20px; color: #cbd5e1; line-height: 1; margin-bottom: 4px; }
+  .cat-body { padding: var(--s4); }
+  .cat h3 { margin: 0 0 var(--s1); font-size: 15.5px; letter-spacing: -.01em; }
+  .cat p { margin: 0; font-size: 12.5px; color: var(--muted); }
+  .cat .more { display: inline-block; margin-top: var(--s2); font-size: 12.5px; font-weight: 600; color: var(--brand); }
 
-  .points { background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 56px 0; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-  .point h3 { font-size: 16px; margin: 0 0 6px; }
-  .point p { font-size: 14px; color: var(--muted); margin: 0; }
-  .num { font-size: 12px; font-weight: 700; color: var(--brand); letter-spacing: .1em; }
+  /* ========== 生产流程 ========== */
+  .process { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--s7); align-items: center; }
+  .video-ph {
+    position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius);
+    background: linear-gradient(135deg, #0b1220, #1f2937);
+    display: grid; place-items: center; color: #94a3b8; font-size: 13px; text-align: center;
+    border: 1px solid #1f2937;
+  }
+  .video-ph .play {
+    width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.3); display: grid; place-items: center;
+    margin: 0 auto var(--s3); font-size: 20px; color: #fff; padding-left: 4px;
+  }
+  .video-ph .cap { position: absolute; left: var(--s4); bottom: var(--s4); font-size: 11px; color: #64748b; }
 
-  footer { padding: 34px 0; font-size: 13px; color: var(--muted); }
-  .foot-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .steps { counter-reset: step; display: grid; gap: var(--s5); }
+  .step { display: grid; grid-template-columns: 34px 1fr; gap: var(--s4); }
+  .step .idx {
+    width: 34px; height: 34px; border-radius: 9px; background: #eef2ff; color: #4338ca;
+    font-size: 13px; font-weight: 800; display: grid; place-items: center;
+  }
+  .step h3 { margin: 0 0 2px; font-size: 15.5px; }
+  .step p { margin: 0; font-size: 13.5px; color: var(--muted); }
 
-  @media (max-width: 760px) {
-    .hero { padding: 56px 0 48px; }
-    .hero h1 { font-size: 32px; }
-    .hero p { font-size: 16px; }
-    .grid { grid-template-columns: 1fr; gap: 24px; }
-    .nav-links { display: none; }
+  /* ========== 合作流程（时间轴） ========== */
+  .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s4); position: relative; }
+  .timeline::before {
+    content: ""; position: absolute; top: 15px; left: 8%; right: 8%; height: 2px;
+    background: linear-gradient(90deg, var(--brand), var(--line));
+  }
+  .tl-item { position: relative; padding-top: 44px; }
+  .tl-item::before {
+    content: ""; position: absolute; top: 8px; left: 0;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--brand);
+  }
+  .tl-item .when { font-size: var(--fs-xs); font-weight: 800; letter-spacing: .08em; color: var(--brand); text-transform: uppercase; }
+  .tl-item h3 { margin: var(--s1) 0 var(--s1); font-size: 15.5px; }
+  .tl-item p { margin: 0; font-size: 13px; color: var(--muted); }
+
+  /* ========== CTA ========== */
+  .cta { background: var(--ink); color: #fff; padding: var(--s9) 0; }
+  .cta h2 { margin: 0 0 var(--s3); font-size: var(--fs-xl); letter-spacing: -.02em; line-height: 1.25; }
+  .cta p { margin: 0 0 var(--s6); color: #a8b0bd; max-width: 520px; }
+
+  /* ========== 页脚 ========== */
+  .site-footer { padding: var(--s7) 0; font-size: var(--fs-sm); color: var(--muted); border-top: 1px solid var(--line); }
+  .footer-inner { display: flex; justify-content: space-between; gap: var(--s5); flex-wrap: wrap; }
+  .footer-inner a { color: var(--muted); text-decoration: none; }
+  .footer-inner a:hover { color: var(--ink); }
+
+  /* ========== 手机 ========== */
+  @media (max-width: 900px) {
+    .cats { grid-template-columns: repeat(2, 1fr); }
+    .process { grid-template-columns: 1fr; gap: var(--s6); }
+    .timeline { grid-template-columns: 1fr 1fr; gap: var(--s5); }
+    .timeline::before { display: none; }
+  }
+  @media (max-width: 600px) {
+    .hero { padding: var(--s7) 0 var(--s6); }
+    .hero-sub { font-size: var(--fs-base); }
+    .trust { grid-template-columns: repeat(2, 1fr); gap: var(--s4); margin-top: var(--s6); }
+    .nav-list { display: none; }
+    .section { padding: var(--s7) 0; }
+    .cats { grid-template-columns: 1fr; }
+    .timeline { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
-  <!-- ===== 导航 ===== -->
-  <header class="nav">
-    <div class="banner nav-inner">
-      <!-- ① 品牌名：改这一行里的文字就行，别复制整行 -->
-      <a class="logo" href="#">WAN WAN</a>
-      <nav class="nav-links">
-        <a href="#products">Products</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html">WAN WAN</a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#products">Products</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#work">How we work</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
       </nav>
+      <a class="nav-cta" href="contact.html">Get a quote</a>
     </div>
   </header>
 
   <main>
-    <!-- ===== 首屏 ===== -->
+
+    <!-- ==================== 首屏 ==================== -->
     <section class="hero">
-      <div class="banner">
-        <span class="eyebrow">OEM / ODM Manufacturer</span>
+      <div class="wrap">
+        <div class="hero-inner">
+          <span class="eyebrow">OEM / ODM · Ningbo, China</span>
+          <h1>Metal parts, made<br>where they say <em>they're made</em>.</h1>
+          <p class="hero-sub">
+            Our own plant since 1926. Send a drawing before lunch,
+            get a quote before the day ends.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="contact.html">Send a drawing →</a>
+            <a class="btn btn-secondary" href="#process">See the factory</a>
+          </div>
 
-        <!-- ② 主标语：一个页面只能有一个 h1 -->
-        <h1>We manufacture what your brand sells.</h1>
-
-        <!-- ③ 副标题：说清「做了多久 + 能做什么 + 服务谁」 -->
-        <p>
-          Founded in 1926. Custom sizes, small MOQ, samples in 7 days.
-          Serving importers and brands across Europe and North America.
-        </p>
-
-        <div class="actions">
-          <!-- ④ 主按钮：写具体的动作和时间承诺，不要写 Submit -->
-          <a class="btn btn-primary" href="#contact">Get a Quote in 24h</a>
-          <a class="btn btn-ghost" href="#products">Download Catalog</a>
+          <div class="trust">
+            <div><strong>1926</strong><span>Founded</span></div>
+            <div><strong>8,000 m²</strong><span>Own plant</span></div>
+            <div><strong>ISO 9001</strong><span>Certified</span></div>
+            <div><strong>12</strong><span>Export markets</span></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== 三个信任点 ===== -->
-    <section class="points" id="products">
-      <div class="banner grid">
-        <div class="point">
-          <div class="num">01</div>
-          <h3>Factory direct</h3>
-          <p>No trading company in between. You talk to the people who run the line.</p>
+    <!-- ==================== 产品分类 ==================== -->
+    <section class="section" id="products">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Products</span>
+          <h2>Four families, one factory floor</h2>
+          <p>If your part is metal and under 500 mm, we can probably make it. These are the four lines we run every day.</p>
         </div>
-        <div class="point">
-          <div class="num">02</div>
-          <h3>Small MOQ</h3>
-          <p>Start from 100 pcs to test the market before you commit to a container.</p>
-        </div>
-        <div class="point">
-          <div class="num">03</div>
-          <h3>Certified</h3>
-          <p>ISO 9001, CE and FDA documents available on request.</p>
+
+        <div class="cats">
+          <!-- 把 .ph 换成 <img src="img/cat-cnc.jpg" alt="CNC 加工的不锈钢零件"> -->
+          <a class="cat" href="contact.html">
+            <img src="img/cat-cnc.jpg" alt="CNC 车削不锈钢零件，直径 20mm">
+            <div class="cat-body">
+              <h3>CNC turned parts</h3>
+              <p>Ø 6–400 mm, ±0.01 mm tolerance</p>
+              <span class="more">Ask for specs →</span>
+            </div>
+          </a>
+
+          <a class="cat" href="contact.html">
+            <img src="img/cat-cnc.jpg" alt="CNC 车削不锈钢零件，直径 20mm">
+            <div class="cat-body">
+              <h3>Sheet metal</h3>
+              <p>Laser cut, bend, weld, powder coat</p>
+              <span class="more">Ask for specs →</span>
+            </div>
+          </a>
+
+          <a class="cat" href="contact.html">
+            <img src="img/cat-cnc.jpg" alt="CNC 车削不锈钢零件，直径 20mm">
+            <div class="cat-body">
+              <h3>Casting &amp; forging</h3>
+              <p>Aluminium, zinc, brass, small batches</p>
+              <span class="more">Ask for specs →</span>
+            </div>
+          </a>
+
+          <a class="cat" href="contact.html">
+            <img src="img/cat-cnc.jpg" alt="CNC 车削不锈钢零件，直径 20mm">
+            <div class="cat-body">
+              <h3>Assemblies</h3>
+              <p>Sub-assembly, QC and retail packing</p>
+              <span class="more">Ask for specs →</span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
+
+    <!-- ==================== 生产流程 ==================== -->
+    <section class="section alt" id="process">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Inside the plant</span>
+          <h2>How a drawing becomes a shipment</h2>
+          <p>No trading company, no sub-contracting. Everything below happens in our building.</p>
+        </div>
+
+        <div class="process">
+          <video src="img/factory.mp4" poster="img/factory.jpg" controls playsinline></video>
+               或换成图片：<img src="img/workshop.jpg" alt="车间"> -->
+          <div class="video-ph">
+            <div>
+              <div class="play">▶</div>
+              换成 30–60 秒车间视频<br>
+              <span style="font-size:11.5px;opacity:.7">或一张车间实拍大图</span>
+            </div>
+            <span class="cap">16:10 · 建议 1280×800</span>
+          </div>
+
+          <div class="steps">
+            <div class="step">
+              <span class="idx">01</span>
+              <div>
+                <h3>Drawing review</h3>
+                <p>Our engineer checks tolerance, material and any feature that will raise cost — before you commit.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="idx">02</span>
+              <div>
+                <h3>Tooling &amp; setup</h3>
+                <p>In-house tooling shop. No waiting for a third party to cut the first fixture.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="idx">03</span>
+              <div>
+                <h3>Production &amp; in-process QC</h3>
+                <p>First-article inspection, then sampling every 50 pcs on two CNC lines.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="idx">04</span>
+              <div>
+                <h3>Final inspection &amp; packing</h3>
+                <p>Dimensional report, photos before shipment, retail-ready packing on request.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 合作流程 ==================== -->
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">How we work</span>
+          <h2>From enquiry to delivery</h2>
+          <p>You always know what happens next, and how long it takes.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="when">Day 0</div>
+            <h3>Send your drawing</h3>
+            <p>PDF, STEP or a photo with dimensions. No format requirement.</p>
+          </div>
+          <div class="tl-item">
+            <div class="when">Within 8 h</div>
+            <h3>Get a quote</h3>
+            <p>Price, MOQ and lead time. Our engineer asks questions instead of guessing.</p>
+          </div>
+          <div class="tl-item">
+            <div class="when">5–7 days</div>
+            <h3>Approve the sample</h3>
+            <p>You check the sample, we adjust. Nothing goes to production before you sign off.</p>
+          </div>
+          <div class="tl-item">
+            <div class="when">15–20 days</div>
+            <h3>Production &amp; shipping</h3>
+            <p>Photos before dispatch, documents prepared for your customs broker.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CTA ==================== -->
+    <section class="cta">
+      <div class="wrap">
+        <h2>Have a drawing? Send it.</h2>
+        <p>PDF, STEP or a photo with dimensions. Our engineer replies in English within 8 hours.</p>
+        <a class="btn btn-primary" href="contact.html">Request a quote</a>
+      </div>
+    </section>
+
   </main>
 
-  <footer id="contact">
-    <div class="banner foot-inner">
-      <span>© 2026 WAN WAN. All rights reserved.</span>
-      <span>sales@yourfactory.com · +86 000 0000 0000</span>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 WAN WAN Manufacturing Co., Ltd.</span>
+      <span><a href="mailto:sales@wanwan-mfg.com">sales@wanwan-mfg.com</a> · +86 000 0000 0000</span>
     </div>
   </footer>
 
