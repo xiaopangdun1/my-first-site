@@ -50,7 +50,13 @@
     background: rgba(255,255,255,.88); backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
   }
-  .header-inner { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: var(--s5); }
+ .header-inner { height: 68px; display: flex; align-items: center; gap: var(--s5); }
+
+/* 关键：菜单占满中间，内部再居中 */
+.header-inner > nav { flex: 1; display: flex; justify-content: center; min-width: 0; }
+
+.logo { flex: 0 0 auto; }
+.nav-cta { flex: 0 0 auto; }
   .logo { font-size: 15px; font-weight: 800; letter-spacing: .12em; color: var(--ink); text-decoration: none; white-space: nowrap; }
   .nav-list { display: flex; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
   .nav-list a { display: block; padding: var(--s2) var(--s3); font-size: var(--fs-sm); color: var(--muted); text-decoration: none; border-radius: 8px; transition: color .15s, background .15s; }
@@ -72,7 +78,7 @@
   .hero::before { content: ""; position: absolute; inset: -20% -10% auto auto; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(225,29,72,.07), transparent 65%); pointer-events: none; }
   .hero-inner { position: relative; max-width: 760px; }
   .eyebrow { display: inline-block; margin: 0 0 var(--s5); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--brand); }
-  .hero h1 { margin: 0 0 var(--s5); font-size: clamp(38px, 6vw, var(--fs-3xl)); line-height: 1.06; letter-spacing: -.03em; font-weight: 800; }
+  .hero h1 { margin: 0 0 var(--s5); font-size: clamp(32px, 4.2vw, 54px); line-height: 1.06; letter-spacing: -.03em; font-weight: 800; }
   .hero h1 em { font-style: normal; color: var(--brand); }
   .hero-sub { margin: 0 0 var(--s7); max-width: 540px; font-size: var(--fs-lg); line-height: 1.55; color: var(--muted); }
   .hero-actions { display: flex; gap: var(--s3); flex-wrap: wrap; }
@@ -87,6 +93,7 @@
   .section.alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .section-head { max-width: 640px; margin-bottom: var(--s7); }
   .section-head .kicker { display: block; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); margin-bottom: var(--s3); }
+  .kicker { display: block; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); margin-bottom: var(--s3); }
   .section-head h2 { margin: 0 0 var(--s3); font-size: var(--fs-xl); letter-spacing: -.02em; line-height: 1.2; }
   .section-head p { margin: 0; color: var(--muted); }
 
@@ -178,6 +185,27 @@
     .cats { grid-template-columns: 1fr; }
     .timeline { grid-template-columns: 1fr; }
   }
+
+  /* ---------- 左文右图分栏 ---------- */
+  .split { display: flex; gap: 56px; align-items: center; }
+.split-txt { flex: 1 1 0; min-width: 0; }
+.split-pic {
+  flex: 0 0 44%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  display: grid; place-items: center;
+  background: repeating-linear-gradient(45deg, #f1f4f9 0 10px, #e9edf4 10px 20px);
+  color: #94a3b8; font-size: 12px; text-align: center;
+}
+
+@media (max-width: 860px) {
+  .split { flex-direction: column; align-items: stretch; gap: 28px; }
+  .split-pic { flex: 0 0 auto; width: 100%; }
+}  /* ---------- 首屏图片 ---------- */
+  .split-pic { overflow: hidden; }
+  .split-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero .trust { grid-template-columns: repeat(2, 1fr); }
+
 </style>
 </head>
 <body>
@@ -201,10 +229,10 @@
 
     <!-- ==================== 首屏 ==================== -->
     <section class="hero">
-      <div class="wrap">
+      <div class="wrap split">
         <div class="hero-inner">
           <span class="eyebrow">OEM / ODM · Ningbo, China</span>
-          <h1>Metal parts, made<br>where they say <em>they're made</em>.</h1>
+          <h1>Metal parts, made where they say <em>they're made</em>.</h1>
           <p class="hero-sub">
             Our own plant since 1926. Send a drawing before lunch,
             get a quote before the day ends.
@@ -221,6 +249,10 @@
             <div><strong>12</strong><span>Export markets</span></div>
           </div>
         </div>
+
+        <div class="split-pic">
+          <img src="img/factory.jpg" alt="WAN WAN 车间：两台 CNC 车床正在加工不锈钢件">
+        </div>
       </div>
     </section>
 
@@ -234,9 +266,9 @@
         </div>
 
         <div class="cats">
-          <!-- 把 .ph 换成 <img src="img/cat-cnc.jpg" alt="CNC 加工的不锈钢零件"> -->
+          <!-- 有真实产品图时：把 .ph 整块换成 <img src="img/cat-cnc.jpg" alt="CNC 车削不锈钢零件，直径20mm"> -->
           <a class="cat" href="contact.html">
-            <img src="img/cat-cnc.jpg" alt="CNC 车削不锈钢零件，直径 20mm">
+            <div class="ph"><div><b>＋</b>换成你的产品图<br>4:3</div></div>
             <div class="cat-body">
               <h3>CNC turned parts</h3>
               <p>Ø 6–400 mm, ±0.01 mm tolerance</p>
@@ -245,7 +277,7 @@
           </a>
 
           <a class="cat" href="contact.html">
-            <img src="img/cat-cnc.jpg" alt="CNC 车削不锈钢零件，直径 20mm">
+            <div class="ph"><div><b>＋</b>换成你的产品图<br>4:3</div></div>
             <div class="cat-body">
               <h3>Sheet metal</h3>
               <p>Laser cut, bend, weld, powder coat</p>
@@ -254,7 +286,7 @@
           </a>
 
           <a class="cat" href="contact.html">
-            <img src="img/cat-cnc.jpg" alt="CNC 车削不锈钢零件，直径 20mm">
+            <div class="ph"><div><b>＋</b>换成你的产品图<br>4:3</div></div>
             <div class="cat-body">
               <h3>Casting &amp; forging</h3>
               <p>Aluminium, zinc, brass, small batches</p>
@@ -263,7 +295,7 @@
           </a>
 
           <a class="cat" href="contact.html">
-            <img src="img/cat-cnc.jpg" alt="CNC 车削不锈钢零件，直径 20mm">
+            <div class="ph"><div><b>＋</b>换成你的产品图<br>4:3</div></div>
             <div class="cat-body">
               <h3>Assemblies</h3>
               <p>Sub-assembly, QC and retail packing</p>
@@ -284,8 +316,8 @@
         </div>
 
         <div class="process">
-          <video src="img/factory.mp4" poster="img/factory.jpg" controls playsinline></video>
-               或换成图片：<img src="img/workshop.jpg" alt="车间"> -->
+          <!-- 换成你的素材：<video src="img/factory.mp4" poster="img/factory.jpg" controls playsinline></video>
+               或：<img src="img/workshop.jpg" alt="车间"> -->
           <div class="video-ph">
             <div>
               <div class="play">▶</div>
@@ -359,6 +391,22 @@
             <h3>Production &amp; shipping</h3>
             <p>Photos before dispatch, documents prepared for your customs broker.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 左文右图 ==================== -->
+    <section class="section">
+      <div class="wrap split">
+        <div class="split-txt">
+          <span class="kicker">Ready when you are</span>
+          <h2>Send a drawing.<br>Get a price today.</h2>
+          <p>PDF, STEP, or a photo with dimensions. No format requirement, no obligation.</p>
+          <a class="btn btn-primary" href="contact.html">Request a quote</a>
+        </div>
+        <div class="split-pic">
+          <!-- 有照片时换成：<img src="img/workshop.jpg" alt="车间"> -->
+          <span>换成你的车间照片<br>4:3</span>
         </div>
       </div>
     </section>
